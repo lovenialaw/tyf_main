@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs | Teach Youth First</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- Hero ---------- */
+.p-hero{min-height:min(540px,85vh);background-image:url("../images/programs-hero.jpg");color:var(--white)}
+.p-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,16,21,.55),rgba(43,16,21,.25) 60%,rgba(43,16,21,.45))}
+.p-hero .wrap{position:relative;display:grid;grid-template-columns:170px 1fr 190px;gap:20px;min-height:min(540px,85vh);padding-top:96px;padding-bottom:40px}
+.p-title{text-align:center;align-self:start;margin-top:6px}
+.p-title .s{display:block;font-family:var(--script);font-size:clamp(2.6rem,5vw,3.8rem);line-height:.8;margin-left:-30%;transform:rotate(-6deg)}
+.p-title .b{display:block;font-weight:800;font-size:clamp(3.4rem,9vw,6.4rem);line-height:.9;letter-spacing:-.04em;color:var(--rose);text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.p-hero .l{align-self:center;font-size:.95rem;line-height:1.25}
+.p-hero .l b,.p-hero .r b{color:var(--rose)}
+.p-hero .r{text-align:right;font-size:1.05rem;line-height:1.3;margin-top:24px}
+.p-hero .cta{grid-column:1/-1;justify-self:center;align-self:end}
+@media (max-width:760px){.p-hero .wrap{grid-template-columns:1fr;gap:18px}.p-hero .r{text-align:left;margin:0}.p-title .s{margin:0}}
+
+/* ---------- Three flip cards ---------- */
+.trio{background:var(--grey);padding:40px 0}
+.trio .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{position:relative;aspect-ratio:305/362;border-radius:26px;overflow:hidden;color:var(--white)}
+.pc .ph{position:absolute;inset:0}
+.pc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,16,21,.5),transparent 40%)}
+.pc h2{position:absolute;left:22px;top:18px;right:22px;font-weight:700;font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.05;letter-spacing:-.02em;z-index:2}
+.pc .back{position:absolute;inset:0;background:var(--m);padding:90px 24px 24px;display:flex;flex-direction:column;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:1}
+.pc .back p{font-size:1.05rem;line-height:1.4}
+.pc .back a{color:var(--rose);font-weight:700}
+.pc.open .back{opacity:1;visibility:visible}
+.pc .arrow{position:absolute;right:12px;bottom:12px;width:62px;height:62px;border-radius:50%;border:0;background:var(--m);color:var(--white);display:grid;place-items:center;cursor:pointer;z-index:3;transition:transform .3s}
+.pc:nth-child(2) .arrow{background:var(--m-dk)}
+.pc:nth-child(3) .arrow{background:var(--m-md)}
+.pc .arrow svg{width:28px;height:28px}
+.pc.open .arrow{transform:rotate(180deg);background:var(--white);color:var(--m)}
+@media (max-width:760px){.trio .grid{grid-template-columns:1fr}.pc{aspect-ratio:4/3}}
+
+/* ---------- Program title bands ---------- */
+.pband{position:relative;color:var(--white);overflow:hidden;padding:70px 0 90px}
+.pband .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"title title" "desc art";column-gap:30px}
+.pband .num{position:absolute;right:20px;top:-30px;font-family:var(--serif);font-size:clamp(12rem,26vw,20rem);line-height:1;color:rgba(255,255,255,.12);letter-spacing:-.04em;pointer-events:none}
+.pband h2{grid-area:title;font-weight:400;font-size:clamp(3rem,9vw,6.6rem);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:22px;max-width:760px}
+.pband h2 .w{grid-column:1/-1}
+.pband h2 .w.inline{grid-column:1}
+.pband h2 small{grid-column:2;font-size:clamp(1rem,2.2vw,1.65rem);line-height:1;color:var(--rose);letter-spacing:0}
+.pband .desc{grid-area:desc;align-self:start;margin:50px 0 0 20px;font-weight:600;font-size:1.2rem;line-height:1.45;max-width:36ch}
+.pband .desc em{font-style:normal;color:var(--rose)}
+.pband .art{grid-area:art;align-self:end;justify-self:end;width:min(440px,100%);margin-top:-80px}
+.b1{background:var(--m-dk)}
+.b2{background:var(--m)}
+.b2::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-120px;height:260px;background:var(--m-md);border-radius:50% 50% 0 0/100% 100% 0 0;transform:rotate(-4deg)}
+.b3{background:var(--m-md);padding-bottom:140px}
+.b3::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-180px;height:300px;background:var(--m-dk);border-radius:50%}
+.pband>.wrap{z-index:1}
+@media (max-width:760px){.pband .wrap{grid-template-columns:1fr;grid-template-areas:"title" "desc" "art"}.pband .desc{margin:30px 0 0}.pband .art{margin-top:20px;justify-self:center}}
+
+/* ---------- Program 1 details ---------- */
+.p1{padding:34px 0 60px}
+.bigpic{position:relative;border-radius:30px;aspect-ratio:936/605;background-image:url("../images/literacy-group.jpg");overflow:hidden}
+.bigpic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,16,21,.55),transparent 35%)}
+.bigpic p{position:relative;text-align:center;color:var(--white);font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,2rem);line-height:1.1;padding:34px 20px 0;max-width:24ch;margin:0 auto}
+.bigpic p em{color:var(--rose)}
+.rows{margin-top:46px}
+.frow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1fr);gap:36px;border-top:2px solid var(--m);padding:36px 12px}
+.frow h3{font-weight:800;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:.98;letter-spacing:-.02em;color:var(--m);text-transform:uppercase}
+.frow .ph{aspect-ratio:326/294;border-radius:4px}
+.frow p{font-weight:600;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.25;color:var(--m)}
+@media (max-width:760px){.frow{grid-template-columns:1fr;gap:16px}}
+.duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.85fr);gap:30px;margin-top:20px}
+.grad{position:relative;border-radius:30px;background:linear-gradient(110deg,var(--m-lt),#D98C7E 55%,var(--m));color:var(--white);padding:40px 44px;min-height:300px;overflow:hidden}
+.grad h3{font-weight:700;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.05;letter-spacing:-.02em;max-width:12ch}
+.grad p{font-size:1.15rem;line-height:1.3;max-width:28ch;margin-top:16px}
+.grad svg{position:absolute;right:-20px;bottom:-30px;width:55%;max-width:300px;transform:rotate(-8deg)}
+.duo .ph{border-radius:30px;min-height:300px;background-image:url("../images/literacy-child.jpg")}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+
+/* ---------- Program 2 details ---------- */
+.p2{background:var(--m-md);color:var(--white);padding:90px 0 100px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:start}
+.split .ph{aspect-ratio:445/534;border-radius:8px;background-image:url("../images/numeracy-child.jpg")}
+.split p{font-weight:300;font-size:1.4rem;line-height:1.25;margin-top:24px}
+.split p b{font-weight:700}
+.split .src{display:block;text-align:right;font-style:italic;font-size:.9rem;margin-top:48px}
+.icards{display:grid;gap:46px;max-width:820px;margin:80px auto 0}
+.icard{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center;background:#F2D6DB;color:var(--m);border-radius:8px;padding:26px 60px 26px 70px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.icard svg{width:120px;height:120px;stroke:var(--m);fill:none;stroke-width:3.5}
+.icard h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.4rem,2.6vw,1.95rem)}
+.icard p{font-size:1.3rem;line-height:1.25;margin-top:6px}
+@media (max-width:760px){.split{grid-template-columns:1fr}.icard{grid-template-columns:1fr;padding:24px}.icard svg{width:70px;height:70px}}
+.pbanner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:40px;align-items:center;background:var(--m-dk);border-radius:8px;padding:28px 28px 28px 40px;margin-top:150px}
+.pbanner p{font-size:clamp(1.3rem,2.2vw,1.65rem);line-height:1.2}
+.pbanner p b{color:var(--rose)}
+.pbanner .lg{display:inline-block;margin-top:26px;font-weight:800;font-size:1.2rem;border:2px solid var(--white);border-radius:999px;padding:8px 18px}
+.pbanner .ph{aspect-ratio:331/242;border-radius:8px;background-image:url("../images/numeracy-partner.jpg")}
+@media (max-width:760px){.pbanner{grid-template-columns:1fr}}
+
+/* ---------- Program 3 details ---------- */
+.p3{background:var(--m-dk);color:var(--white);padding:70px 0 70px}
+.p3 .state{text-align:center;font-weight:600;font-size:clamp(1.4rem,2.4vw,1.85rem);line-height:1.25;max-width:36ch;margin:0 auto}
+.call{max-width:780px;margin:56px auto 0;background:#2E2426;border-radius:28px;padding:12px 12px 0;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.call .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.call .main{border-radius:6px;aspect-ratio:465/340;background-image:url("../images/skills-main.jpg")}
+.call .side{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.call .side .ph{border-radius:4px;aspect-ratio:122/76}
+.call .ctl{display:flex;align-items:center;gap:10px;padding:16px 10px;color:#ddd;font-size:.95rem}
+.call .ctl .dots{display:flex;gap:9px;margin:0 auto}
+.call .ctl i{width:32px;height:32px;border-radius:50%;background:#4A3D40;display:block}
+.call .ctl i.end{width:50px;border-radius:999px;background:var(--m-lt)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;max-width:830px;margin:60px auto 0}
+.cols div{border-left:4px solid var(--white);padding-left:22px}
+.cols h3{font-weight:700;font-size:1.65rem;line-height:1;letter-spacing:-.01em}
+.cols p{font-size:1.1rem;line-height:1.3;margin-top:14px}
+@media (max-width:760px){.call .g{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+
+.req{background:var(--grey);padding:20px 0 40px}
+.mos{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.13fr);grid-template-rows:244px 160px 105px;gap:18px}
+.mos .ph{border-radius:6px}
+.mos .a{grid-column:1;grid-row:1}.mos .b{grid-column:2;grid-row:1}.mos .c{grid-column:3;grid-row:1/3}
+.mos .d{grid-column:1/3;grid-row:2/4}.mos .e{grid-column:3;grid-row:3}
+.req .line{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:30px;color:var(--m)}
+.req .line p{font-size:1.3rem;line-height:1.2;max-width:46ch}
+@media (max-width:760px){.mos{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px 140px}.mos .c{grid-column:2;grid-row:2}.mos .d{grid-column:1;grid-row:2/4}.mos .e{grid-column:2;grid-row:3}.req .line{flex-direction:column;align-items:flex-start}}
+
+.closing{min-height:min(480px,70vh);display:flex;align-items:center;background-image:url("../images/programs-closing.jpg")}
+.closing .wrap{width:100%;padding:80px 32px}
+.closing p{max-width:780px;margin:0 auto;font-weight:600;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.3;text-align:center}
+.closing p b{color:var(--rose)}
+</style>
+</head>
+<body id="top">
+<div id="site-header"></div>
+<main>
+  <!-- Wording on this page is a first draft. Swap in your exact wording when ready. -->
+  <section class="p-hero ph">
+    <div class="wrap">
+      <p class="l"><b>Teach Youth First</b> runs three programs that give children in rural Sarawak the basics they need for school.</p>
+      <h1 class="p-title"><span class="s">Our</span><span class="b">Programs</span></h1>
+      <p class="r">Whether you run a school, an orphanage or a community centre, each program brings <b>weekly lessons and real progress</b> to the children in your care.</p>
+      <a data-link="programForm" class="btn rose big cta">Request form</a>
+    </div>
+  </section>
+
+  <section class="trio">
+    <div class="wrap grid">
+      <article class="pc">
+        <div class="ph" style="background-image:url('../images/card-literacy.jpg')"></div>
+        <h2>Literacy Program</h2>
+        <div class="back"><p>Phonics, reading and early writing, taught in small groups with modules our volunteers write themselves.</p><a href="#literacy">See the Literacy Program</a></div>
+        <button class="arrow" aria-label="More about the Literacy Program" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 8v10H8"/></svg></button>
+      </article>
+      <article class="pc">
+        <div class="ph" style="background-image:url('../images/card-numeracy.jpg')"></div>
+        <h2>Numeracy Program</h2>
+        <div class="back"><p>Counting, number sense and simple sums, taught through games and hands-on activities.</p><a href="#numeracy">See the Numeracy Program</a></div>
+        <button class="arrow" aria-label="More about the Numeracy Program" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 8v10H8"/></svg></button>
+      </article>
+      <article class="pc">
+        <div class="ph" style="background-image:url('../images/card-skills.jpg')"></div>
+        <h2>Skills Development Program</h2>
+        <div class="back"><p>Confidence, communication and everyday skills that help children keep up and speak up in class.</p><a href="#skills">See the Skills Development Program</a></div>
+        <button class="arrow" aria-label="More about the Skills Development Program" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 8v10H8"/></svg></button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== 01 LITERACY ========== -->
+  <section class="pband b1 grain" id="literacy">
+    <span class="num" aria-hidden="true">01</span>
+    <div class="wrap">
+      <h2><span class="w inline">Literacy</span><small>Reading<br>that sticks.</small><span class="w">Program</span></h2>
+      <p class="desc">Helping children in rural Sarawak read and write with confidence. Through short, fun lessons led by <em>trained youth volunteers</em>, children learn their letters, sounds and first words at their own pace.</p>
+      <!-- Swap for a cut-out image if you like: <img class="art" src="../images/art-literacy.png" alt=""> -->
+      <svg class="art" viewBox="0 0 440 320" aria-hidden="true">
+        <ellipse cx="220" cy="300" rx="190" ry="14" fill="rgba(0,0,0,.25)"/>
+        <path d="M30 80c60-20 120-16 190 18v196c-70-34-130-38-190-18z" fill="#FBEFF1"/><path d="M410 80c-60-20-120-16-190 18v196c70-34 130-38 190-18z" fill="#fff"/>
+        <path d="M220 98v196" stroke="#B54A5D" stroke-width="4"/>
+        <g stroke="#C9707F" stroke-width="6" stroke-linecap="round"><path d="M62 120h120M62 148h110M62 176h120M62 204h96M258 120h120M258 148h100M258 176h120M258 204h80"/></g>
+        <text x="72" y="262" font-family="Figtree,sans-serif" font-weight="800" font-size="40" fill="#6E1423">A b c</text>
+        <path d="M330 40l40 150-14 4-40-150z" fill="#F4B9C3"/><path d="M316 44l14-4-8-28z" fill="#6E1423"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="p1">
+    <div class="wrap">
+      <div class="bigpic ph"><p>Every lesson reminds a child that <em>someone believes</em> they can do it.</p></div>
+      <div class="rows">
+        <div class="frow"><h3>Our own<br>modules</h3><div class="ph" style="background-image:url('../images/literacy-module.jpg')"></div><p>Our volunteers write every literacy module themselves, pitched to where the children in each class are starting from.</p></div>
+        <div class="frow"><h3>Review every<br>two weeks</h3><div class="ph" style="background-image:url('../images/literacy-review.jpg')"></div><p>Every two weeks we check each child's progress and adjust the next lessons so no one gets left behind.</p></div>
+        <div class="frow"><h3>Stationery<br>kits</h3><div class="ph" style="background-image:url('../images/literacy-kit.jpg')"></div><p>Each child gets a kit with the books, pencils and worksheets they need to keep practising between lessons.</p></div>
+      </div>
+      <div class="duo">
+        <div class="grad">
+          <h3>A head start that lasts.</h3>
+          <p>Children who can read when they start school find every other subject easier.</p>
+          <svg viewBox="0 0 300 220" aria-hidden="true"><rect x="30" y="30" width="230" height="160" rx="10" fill="#FBEFF1" opacity=".9"/><g stroke="#C9707F" stroke-width="6" stroke-linecap="round"><path d="M60 80h170M60 110h150M60 140h120"/></g><path d="M220 150c10-14 30-14 30 4 0 14-30 30-30 30s-30-16-30-30c0-18 20-18 30-4z" fill="#B54A5D"/></svg>
+        </div>
+        <div class="ph" role="img" aria-label="Child reading"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 02 NUMERACY ========== -->
+  <section class="pband b2 grain" id="numeracy">
+    <span class="num" aria-hidden="true">02</span>
+    <div class="wrap">
+      <h2><span class="w">Numeracy</span><span class="w inline">Program</span><small>Numbers<br>made<br>friendly.</small></h2>
+      <p class="desc">Building number sense in children who have had little or no preschool, by turning <em>counting, patterns and simple sums</em> into games they want to play.</p>
+      <svg class="art" viewBox="0 0 440 320" aria-hidden="true">
+        <ellipse cx="220" cy="302" rx="190" ry="14" fill="rgba(0,0,0,.25)"/>
+        <rect x="40" y="40" width="360" height="250" rx="16" fill="none" stroke="#FBEFF1" stroke-width="14"/>
+        <g stroke="#FBEFF1" stroke-width="5"><path d="M54 100h332M54 160h332M54 220h332"/></g>
+        <g><circle cx="90" cy="100" r="18" fill="#F4B9C3"/><circle cx="130" cy="100" r="18" fill="#F4B9C3"/><circle cx="170" cy="100" r="18" fill="#F4B9C3"/><circle cx="300" cy="100" r="18" fill="#fff"/><circle cx="340" cy="100" r="18" fill="#fff"/>
+        <circle cx="90" cy="160" r="18" fill="#fff"/><circle cx="130" cy="160" r="18" fill="#fff"/><circle cx="260" cy="160" r="18" fill="#F4B9C3"/><circle cx="300" cy="160" r="18" fill="#F4B9C3"/><circle cx="340" cy="160" r="18" fill="#F4B9C3"/>
+        <circle cx="90" cy="220" r="18" fill="#F4B9C3"/><circle cx="220" cy="220" r="18" fill="#fff"/><circle cx="260" cy="220" r="18" fill="#fff"/><circle cx="300" cy="220" r="18" fill="#fff"/><circle cx="340" cy="220" r="18" fill="#fff"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="p2 grain">
+    <div class="wrap">
+      <div class="split">
+        <div class="ph" role="img" aria-label="Child counting"></div>
+        <div>
+          <p>In towns, most children start Year 1 already able to count and recognise numbers. In <b>rural districts with no preschool nearby</b>, many start <b>without these basics</b>. <span class="todo">Add a figure here</span></p>
+          <p>That gap isn't about ability. It's about access to someone who can sit with a child and make numbers make sense.</p>
+          <span class="src"><span class="todo">Source</span></span>
+        </div>
+      </div>
+      <div class="icards">
+        <div class="icard"><svg viewBox="0 0 120 120"><rect x="16" y="16" width="38" height="38" rx="6"/><rect x="66" y="16" width="38" height="38" rx="6"/><rect x="16" y="66" width="38" height="38" rx="6"/><rect x="66" y="66" width="38" height="38" rx="6"/></svg><div><h3>Counting and number sense</h3><p>Children learn to count, compare and recognise numbers using things they can touch and move.</p></div></div>
+        <div class="icard"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="8"/><path d="M60 16v20M60 84v20M16 60h20M84 60h20"/></svg><div><h3>Maths through games</h3><p>Board games, card games and puzzles turn sums and patterns into something children ask to play again.</p></div></div>
+        <div class="icard"><svg viewBox="0 0 120 120"><path d="M20 100V60M48 100V40M76 100V52M104 100V20"/><path d="M12 100h100"/></svg><div><h3>Progress checks</h3><p>Every two weeks we check what each child can do and plan the next lessons around it.</p></div></div>
+      </div>
+      <div class="pbanner">
+        <div>
+          <p>Through partnerships with organisations like <b>The Salvation Army</b> and <b>Yayasan LaSallian Kuching</b>, and the generosity of our donors, we bring these lessons to children who need them most.</p>
+          <!-- Swap for a partner logo: <img src="../images/logo-salvation-army.png" alt="The Salvation Army" height="56"> -->
+          <span class="lg">Partner logo</span>
+        </div>
+        <div class="ph" role="img" aria-label="Lesson at a partner centre"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 03 SKILLS ========== -->
+  <section class="pband b3 grain" id="skills">
+    <span class="num" aria-hidden="true">03</span>
+    <div class="wrap">
+      <h2><span class="w inline">Skills</span><small>Confidence<br>for life.</small><span class="w">Development</span><span class="w">Program</span></h2>
+      <p class="desc">Helping children grow the confidence, communication and everyday skills they need to <em>speak up, work together</em> and keep up in class.</p>
+      <svg class="art" viewBox="0 0 440 320" aria-hidden="true">
+        <ellipse cx="220" cy="300" rx="170" ry="14" fill="rgba(0,0,0,.25)"/>
+        <path d="M120 70h90v40a22 22 0 1 1 0 44v40h-90v-40a22 22 0 1 0 0-44z" fill="#FBEFF1"/>
+        <path d="M210 70h100v124h-40a22 22 0 1 0-44 0h-16v-40a22 22 0 1 0 0-44z" fill="#F4B9C3"/>
+        <path d="M120 194h90v16a22 22 0 1 1 44 0v80H120z" fill="#fff"/>
+        <path d="M254 210a22 22 0 1 0 44 0v-16h12v96h-56z" fill="#C9707F"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="p3 grain">
+    <div class="wrap">
+      <p class="state">Small groups and familiar faces give shy children space to try, make mistakes and laugh, which is often where the real learning starts.</p>
+      <div class="call">
+        <div class="g">
+          <div class="main ph" role="img" aria-label="Weekend class"></div>
+          <div class="side">
+            <div class="ph" style="background-image:url('../images/skills-1.jpg')"></div><div class="ph" style="background-image:url('../images/skills-2.jpg')"></div>
+            <div class="ph" style="background-image:url('../images/skills-3.jpg')"></div><div class="ph" style="background-image:url('../images/skills-4.jpg')"></div>
+            <div class="ph" style="background-image:url('../images/skills-5.jpg')"></div><div class="ph" style="background-image:url('../images/skills-6.jpg')"></div>
+            <div class="ph" style="background-image:url('../images/skills-7.jpg')"></div><div class="ph" style="background-image:url('../images/skills-8.jpg')"></div>
+          </div>
+        </div>
+        <div class="ctl"><span>TYF Weekend Class</span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i class="end"></i></span></div>
+      </div>
+      <div class="cols">
+        <div><h3>Small groups</h3><p>Children work in small groups with the same volunteers each week, so they feel safe to speak up.</p></div>
+        <div><h3>Hands-on activities</h3><p>Sessions include show-and-tell, group games, role play and simple projects built around what children enjoy.</p></div>
+        <div><h3>Listening to feedback</h3><p>After each session we ask children and centre staff what worked, and change the next one to fit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="req">
+    <div class="wrap">
+      <div class="mos">
+        <div class="ph a" style="background-image:url('../images/req-1.jpg')"></div>
+        <div class="ph b" style="background-image:url('../images/req-2.jpg')"></div>
+        <div class="ph c" style="background-image:url('../images/req-3.jpg')"></div>
+        <div class="ph d" style="background-image:url('../images/req-4.jpg')"></div>
+        <div class="ph e" style="background-image:url('../images/req-5.jpg')"></div>
+      </div>
+      <div class="line">
+        <p>Our programs are open to schools, orphanages and community centres in Sarawak on request. Please read the guidelines for eligibility.</p>
+        <a data-link="programForm" class="btn fill big">Request form</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing ph tint">
+    <div class="wrap"><p>What makes our programs different is <b>who teaches them</b>. Our volunteers are young Sarawakians who grew up nearby, speak the children's languages and know what it's like to sit in those classrooms.</p></div>
+  </section>
+</main>
+<a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 18L6 6M6 16V6h10"/></svg></a>
+<div id="site-footer"></div>
+<script src="../assets/main.js"></script>
+<script>
+{
+  document.querySelectorAll(".pc .arrow").forEach(btn => btn.addEventListener("click", () => {
+    const card = btn.closest(".pc"), open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  }));
+}
+</script>
+</body>
+</html>
