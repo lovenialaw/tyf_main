@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact | Teach Youth First</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Hero: big three-line statement over a map */
+.i-hero{position:relative;background:var(--m-dk);color:var(--white);text-align:center;overflow:hidden}
+/* Optional map image behind the text (e.g. a map of Sarawak): images/impact-map.png */
+.i-hero .map{position:absolute;inset:0;background:url("images/impact-map.png") center/cover no-repeat;opacity:.35}
+.i-hero .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(244,185,195,.22) 1.6px,transparent 1.6px);background-size:18px 18px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.i-hero .wrap{position:relative;padding-top:170px;padding-bottom:62px}
+.i-hero h1{font-weight:400;font-size:clamp(3rem,7.4vw,4.6rem);line-height:1.05;letter-spacing:-.03em}
+.i-hero h1 span{display:block}
+.i-hero h1 span:last-child{color:var(--rose)}
+.i-hero p{max-width:500px;margin:30px auto 30px;font-size:1.1rem;line-height:1.3}
+
+/* Instagram reach */
+.reach{padding:60px 0 0;overflow:hidden}
+.reach .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:60px;align-items:center}
+.phone{position:relative;width:min(340px,100%);aspect-ratio:9/16;justify-self:center;background:#151012;border-radius:46px;padding:12px;transform:rotate(-6deg);box-shadow:0 30px 50px rgba(0,0,0,.25);margin-bottom:-60px}
+.phone .scr{width:100%;height:100%;border-radius:36px;background:#fff url("images/ig-profile.png") top center/cover no-repeat;position:relative;overflow:hidden}
+.phone .scr.empty{background:linear-gradient(180deg,#fff 0 38%,var(--blush) 38%);display:grid;place-items:center;color:var(--m);font-size:.85rem;text-align:center;padding:20px}
+.phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:22px;border-radius:999px;background:#151012;z-index:2}
+.reach h2{font-weight:400;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;letter-spacing:-.025em;color:var(--m)}
+.reach h2 em{font-family:var(--serif);color:var(--m-lt)}
+.reach p{color:var(--m);font-size:1.1rem;line-height:1.3;max-width:42ch;margin-top:20px}
+.reach .btn{margin-top:30px}
+@media (max-width:760px){.reach .wrap{grid-template-columns:1fr}.phone{width:240px;margin-bottom:-40px}}
+
+/* Network bands */
+.net{position:relative;background:var(--m);color:var(--white);overflow:hidden}
+.net .top{position:relative;z-index:1;padding:40px 0 20px}
+.net h2{font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:-.02em;line-height:1}
+.net h2 em{font-family:var(--serif);color:var(--rose)}
+.net .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:start;margin-top:26px}
+.net p{font-size:1.3rem;line-height:1.25;max-width:42ch}
+.net p b{font-weight:700}
+.net .q{width:140px;height:130px;fill:var(--white);margin-top:-80px}
+.net .btn{margin-top:30px}
+.net .pic{position:relative;height:420px;margin-top:-60px;background-image:url("images/impact-school.jpg");filter:grayscale(.3)}
+.net .pic::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--m) 0%,rgba(110,20,35,.5) 40%,rgba(110,20,35,.35))}
+.net.alt{background:var(--m-dk)}
+.net.alt .pic{background-image:url("images/impact-partners.jpg")}
+.net.alt .pic::before{background:linear-gradient(180deg,var(--m-dk) 0%,rgba(74,11,22,.5) 40%,rgba(74,11,22,.35))}
+@media (max-width:760px){.net .row{grid-template-columns:1fr}.net .q{display:none}.net .pic{height:260px;margin-top:0}}
+
+.list{background:var(--blush);color:var(--m);padding:40px 0 40px}
+.list ol{columns:3;column-gap:40px;margin:0;padding-left:22px;font-size:1rem;line-height:1.45}
+.list li{break-inside:avoid}
+.list .thanks{text-align:right;font-size:1.35rem;line-height:1.2;max-width:400px;margin:24px 0 0 auto}
+@media (max-width:760px){.list ol{columns:1}.list .thanks{text-align:left}}
+
+/* Counter */
+.count{background:var(--blush);color:var(--m);text-align:center;padding:60px 0 0;position:relative}
+.count b{display:block;font-family:var(--wide);font-weight:900;font-size:clamp(5rem,16vw,10.5rem);line-height:.9;letter-spacing:-.02em}
+.count h2{font-weight:600;font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.03em;margin-top:24px}
+.edge{position:relative;height:90px;margin-top:30px;background:var(--m)}
+.edge svg{position:absolute;left:0;right:0;top:-1px;width:100%;height:26px}
+.edge .btn{position:absolute;left:50%;top:0;transform:translate(-50%,-30%);background:var(--m-dk);border-color:var(--m-dk);font-weight:700;font-size:1.4rem;padding:18px 26px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.edge .btn:hover{background:var(--white);color:var(--m)}
+
+/* Moving photos */
+.marquee{background:var(--m);padding:10px 0 70px;overflow:hidden}
+.track{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track .ph{width:300px;height:220px;border-radius:14px;flex:none}
+.track .ph:nth-child(even){height:260px;margin-top:-20px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <!-- Wording on this page is a first draft. Swap in your exact wording when ready. -->
+  <section class="i-hero">
+    <div class="map"></div><div class="dots"></div>
+    <div class="wrap">
+      <h1><span>4 partners.</span><span>10+ schools.</span><span>1 mission.</span></h1>
+      <p>At Teach Youth First, impact isn't only a number. It's a child reading their first sentence, a shy student answering a question out loud, and a volunteer realising they can lead.</p>
+      <a href="about.html" class="btn">Read more</a>
+    </div>
+  </section>
+
+  <section class="reach">
+    <div class="wrap">
+      <!-- Phone screen: a screenshot of your Instagram profile saved as images/ig-profile.png -->
+      <div class="phone"><div class="scr" id="igshot"></div></div>
+      <div>
+        <h2>Our <em>Reach</em> Across Sarawak</h2>
+        <p>The numbers above show where we've taught. Behind them is a bigger community of young people who follow, share and turn up when we need them.</p>
+        <p>On Instagram we share recaps of our lessons and events, how our programs work, and behind-the-scenes looks at how we prepare.</p>
+        <a data-link="instagram" target="_blank" rel="noopener" class="btn fill big">Follow our journey</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="net grain" id="schools">
+    <div class="wrap top">
+      <h2>Our School <em>Network</em></h2>
+      <div class="row">
+        <div>
+          <p>We're proud to work with <b>10+ schools and centres</b> across <b>7 rural districts</b> in Sarawak, bringing weekly lessons, learning kits and volunteers who keep coming back.</p>
+          <a href="partner.html" class="btn">Partner with us</a>
+        </div>
+        <svg class="q" viewBox="0 0 140 130" aria-hidden="true"><path d="M62 4C28 4 4 30 4 65s24 61 58 61zM136 4C102 4 78 30 78 65s24 61 58 61z"/></svg>
+      </div>
+    </div>
+    <div class="pic ph" role="img" aria-label="A partner school"></div>
+  </section>
+  <section class="list">
+    <div class="wrap">
+      <!-- Your schools and centres. Add one <li> per school. -->
+      <ol>
+        <li>SK Skibang</li><li>SK Stass</li><li>SK Lobang Batu</li><li>SK St. Jude Bunan</li>
+        <li>SK St. Michael Mongkos</li><li>SK Tapu</li><li>SK Mapu</li><li>SK St. Andrew</li>
+      </ol>
+      <p class="thanks">We thank each of our schools and centres for opening their doors to our volunteers.</p>
+    </div>
+  </section>
+
+  <section class="net alt grain" id="partners">
+    <div class="wrap top">
+      <h2>Our Partner <em>Network</em></h2>
+      <div class="row">
+        <div>
+          <p>We're grateful to the <b>4 organisations</b> that back our work with funding, space and support, so our volunteers can keep teaching.</p>
+          <a href="partner.html" class="btn">Partner with us</a>
+        </div>
+        <svg class="q" viewBox="0 0 140 130" aria-hidden="true"><path d="M62 4C28 4 4 30 4 65s24 61 58 61zM136 4C102 4 78 30 78 65s24 61 58 61z"/></svg>
+      </div>
+    </div>
+    <div class="pic ph" role="img" aria-label="Volunteers with a partner organisation"></div>
+  </section>
+  <section class="list">
+    <div class="wrap">
+      <ol>
+        <li>The Salvation Army</li><li>Rumah Kanak-Kanak</li><li>Pertubuhan Kebajikan Baiturrahmah</li><li>Yayasan LaSallian Kuching</li>
+      </ol>
+      <p class="thanks">We thank each of our partners for their part in this mission.</p>
+    </div>
+  </section>
+
+  <section class="count">
+    <div class="wrap">
+      <b data-count="200" data-suffix="+">200+</b>
+      <h2>Students supported since 2025</h2>
+    </div>
+    <div class="edge">
+      <svg viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v8c-40 6-70-4-110 4s-60-2-100 6-70-6-120 2-80-4-130 4-60-6-110 0-90 6-140-2-70 6-120 0-70-6-110 2-60-4-100 2-50-4-80 0L0 26z" fill="#FBEFF1"/></svg>
+      <a data-link="programForm" class="btn">Apply for our programs</a>
+    </div>
+  </section>
+
+  <section class="marquee" aria-label="Photos from our classes">
+    <!-- Moving photos: images/moving-1.jpg … moving-10.jpg. The script doubles the list so it loops smoothly. -->
+    <div class="track" id="track"></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/main.js"></script>
+<script>
+{
+  const N = 10, track = document.getElementById("track");
+  const html = Array.from({length:N}, (_, i) => `<div class="ph" style="background-image:url('images/moving-${i+1}.jpg')"></div>`).join("");
+  track.innerHTML = html + html;
+
+  const s = document.getElementById("igshot"), img = new Image();
+  img.onerror = () => { s.classList.add("empty"); s.textContent = "Screenshot of your Instagram profile (images/ig-profile.png)"; };
+  img.src = "images/ig-profile.png";
+}
+</script>
+</body>
+</html>

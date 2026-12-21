@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer | Teach Youth First</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Photos slide past while the words stay still */
+.drift{position:relative;height:260vh;background:var(--m-dk)}
+.drift .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;color:var(--white);z-index:2;pointer-events:none;padding:0 20px}
+.drift h1{font-weight:400;font-size:clamp(2.6rem,6.6vw,5.2rem);line-height:1;letter-spacing:-.035em;max-width:14ch;margin:0 auto;text-shadow:0 2px 20px rgba(43,16,21,.5)}
+.drift .stick p{font-size:clamp(1.2rem,2.2vw,1.65rem);line-height:1.25;max-width:24ch;margin:70px auto 0;text-shadow:0 2px 14px rgba(43,16,21,.6)}
+.drift .photos{position:absolute;inset:0;z-index:1;overflow:hidden}
+.drift .photos .ph{position:absolute;border-radius:10px}
+.drift .photos .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(74,11,22,.35)}
+
+/* Ready to take action */
+.act{background:var(--m);color:var(--white);padding:110px 0 120px;text-align:center}
+.act .intro h2{font-weight:800;font-size:clamp(2.4rem,5vw,3.8rem);letter-spacing:-.03em}
+.act .intro p{max-width:660px;margin:20px auto 0;font-size:1.2rem;line-height:1.35}
+.step{margin-top:90px}
+.step h3{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.4rem);letter-spacing:-.02em;color:var(--rose)}
+.step p.s{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.2;max-width:28ch;margin:20px auto 0}
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;max-width:790px;margin:50px auto 0;text-align:left}
+.team{border:1.5px solid var(--white);border-radius:10px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.team .ph{aspect-ratio:333/184;border-radius:10px}
+.team h4{font-weight:700;font-size:1.65rem;margin-top:10px;letter-spacing:-.01em}
+.team p{font-size:1.05rem;line-height:1.25;margin-top:6px;flex:1}
+.team a{display:block;text-align:center;background:rgba(255,255,255,.18);border-radius:4px;padding:9px;margin-top:28px;text-decoration:none;font-size:1.15rem}
+.team a:hover{background:var(--white);color:var(--m)}
+.shot{max-width:595px;margin:40px auto 0;aspect-ratio:595/425;border-radius:12px;background-color:#1f1a1b;background-image:url("images/volunteer-chat.png");background-size:cover;background-position:top;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media (max-width:700px){.teams{grid-template-columns:1fr;gap:24px}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <!-- Wording on this page is a first draft. Swap in your exact wording when ready. -->
+  <section class="drift grain">
+    <div class="photos" id="photos"></div>
+    <div class="stick">
+      <div>
+        <h1>Young Sarawakians, stepping up for their communities.</h1>
+        <p>At Teach Youth First, volunteers are the heart of everything we do.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="act grain" id="register">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Ready to take action?</h2>
+        <p>Volunteering with Teach Youth First means joining a team of young people who give up a few weekends to teach children who need it. You'll make a real difference, and you'll grow as a teacher, a leader and a friend along the way.</p>
+      </div>
+
+      <div class="step">
+        <h3>Step 1: Choose your team</h3>
+        <p class="s">Pick one of our two volunteer teams and fill in the online form.</p>
+        <div class="teams">
+          <div class="team">
+            <div class="ph" style="background-image:url('images/team-teaching.jpg')"></div>
+            <h4>Teaching Team</h4>
+            <p>Teach literacy, numeracy or skills lessons to children on weekends. We train you and give you the lesson plans.</p>
+            <a data-link="volunteerForm" target="_blank" rel="noopener">Registration form</a>
+          </div>
+          <div class="team">
+            <div class="ph" style="background-image:url('images/team-ops.jpg')"></div>
+            <h4>Operations &amp; Fundraising Team</h4>
+            <p>Help pack learning kits, plan logistics and run fundraisers in schools so our lessons can keep going.</p>
+            <a data-link="volunteerForm" target="_blank" rel="noopener">Registration form</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>Step 2: Join our group chat</h3>
+        <p class="s">Once you're accepted, we'll add you to our volunteer group chat. Watch for your first briefing from your team lead.</p>
+        <!-- A screenshot of your volunteer group chat or schedule: images/volunteer-chat.png -->
+        <div class="shot ph" role="img" aria-label="Volunteer group chat"></div>
+      </div>
+
+      <div class="step">
+        <h3>Step 3: Join your first session</h3>
+        <p class="s">Come along to your first weekend session, meet the children and start teaching.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/main.js"></script>
+<script>
+{
+  /* Positions of the drifting photos: [top %, left %, width px, height px].
+     Photos: images/volunteer-1.jpg … volunteer-9.jpg */
+  const spots = [[7,6,320,420],[11,64,280,300],[19,56,340,330],[25,12,345,225],[31,52,420,280],[38,4,410,345],[44,62,285,250],[56,20,330,260],[63,58,300,330]];
+  const wrap = document.getElementById("photos");
+  wrap.innerHTML = spots.map(([t,l,w,h], i) =>
+    `<div class="ph" style="top:${t}%;left:${l}%;width:min(${w}px,${Math.round(w/9)}vw);height:min(${h}px,${Math.round(h/9)}vw);background-image:url('images/volunteer-${i+1}.jpg')"></div>`).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | Teach Youth First</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Hero */
+.a-hero{height:min(530px,70vh);display:flex;align-items:flex-end;background-image:url("images/about-hero.jpg")}
+.a-hero .wrap{width:100%;padding-bottom:80px}
+.a-hero h1{font-weight:400;font-size:clamp(3rem,8vw,6.2rem);line-height:.95;letter-spacing:-.035em;max-width:10ch}
+
+/* Maroon story band */
+.band{background:var(--m-dk);color:var(--white);padding:100px 0 120px}
+.label{color:var(--rose);font-weight:600;font-size:1.15rem;margin:0 0 16px 12px}
+.lead{font-weight:600;font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.2;letter-spacing:-.01em}
+.lead+.lead{margin-top:36px}
+.row1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:60px}
+.qwrap{position:relative;margin-top:40px;min-height:470px}
+.qwrap .ph{position:absolute;right:0;top:0;width:min(360px,46%);aspect-ratio:5/6;border-radius:12px;background-image:url("images/about-volunteers.jpg")}
+.quote{position:absolute;left:30%;top:170px;width:min(380px,60%);background:var(--white);color:var(--m);border-radius:14px;padding:36px 34px 40px}
+.quote svg{width:54px;height:54px;fill:var(--m);margin-bottom:20px}
+.quote p{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.4}
+.row2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:120px}
+.row2 .ph{aspect-ratio:3/2;border-radius:12px;background-image:url("images/about-community.jpg")}
+.ripple{max-width:760px;margin:160px auto 0}
+.ripple .lead span:nth-of-type(1){color:#F49AAE}
+.ripple .lead span:nth-of-type(2){color:#FFD3DC}
+.ripple .lead span:nth-of-type(3){color:var(--rose)}
+.ripple .lead span:nth-of-type(4){color:#E8869A}
+@media (max-width:860px){
+  .row1,.row2{grid-template-columns:1fr;gap:30px}
+  .qwrap{min-height:0;display:grid;gap:20px}
+  .qwrap .ph,.quote{position:static;width:100%}
+}
+
+/* Stacked cards: Our why / what / how */
+.stack{background:var(--white);padding:120px 0 140px}
+.scard{position:sticky;border-radius:34px;overflow:hidden;color:var(--white);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 50px;min-height:360px;margin-bottom:60px;box-shadow:0 -8px 30px rgba(0,0,0,.12);background-size:cover;background-position:center}
+.scard::before{content:"";position:absolute;inset:0}
+.scard>*{position:relative}
+.scard:nth-child(1){top:110px;background-image:url("images/about-why-bg.jpg")}
+.scard:nth-child(1)::before{background:rgba(74,11,22,.9)}
+.scard:nth-child(2){top:140px;background-image:url("images/about-what-bg.jpg")}
+.scard:nth-child(2)::before{background:rgba(110,20,35,.9)}
+.scard:nth-child(3){top:170px;background-image:url("images/about-how-bg.jpg")}
+.scard:nth-child(3)::before{background:rgba(160,52,72,.9)}
+.scard .pic{position:relative;padding:30px 0 0 70px}
+.scard .pic .ph{aspect-ratio:4/3;border-radius:16px}
+.scard .pic h2{position:absolute;left:0;top:-10px;font-family:var(--script);font-weight:400;font-size:clamp(4rem,8vw,6.6rem);line-height:1;color:var(--rose);text-shadow:0 3px 14px rgba(0,0,0,.35);transform:rotate(-4deg);white-space:nowrap}
+.scard .txt p{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.3}
+.scard .txt b{display:block;margin-top:26px;font-size:1rem;max-width:18ch}
+@media (max-width:860px){.scard{grid-template-columns:1fr;padding:30px 24px}.scard .pic{padding-left:30px}}
+
+/* Instagram */
+.ig{padding:40px 0 140px}
+.ig h2{text-align:center;color:var(--m);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.02em;margin-bottom:36px}
+.ig .wrap{max-width:1300px;padding:0 12px}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <!-- Wording on this page is a first draft. Swap in your exact wording when ready. -->
+  <section class="a-hero ph tint">
+    <div class="wrap"><h1>The power of young people.</h1></div>
+  </section>
+
+  <section class="band grain">
+    <div class="wrap">
+      <div class="row1">
+        <div class="reveal">
+          <p class="label">At Teach Youth First</p>
+          <p class="lead">We believe young people can change what learning looks like in Sarawak.</p>
+          <p class="lead">We're a youth-led non-profit working to bridge educational gaps for children in Sarawak, because every child deserves quality education, whatever their background.</p>
+        </div>
+      </div>
+      <div class="qwrap">
+        <div class="ph" role="img" aria-label="Volunteers preparing lessons"></div>
+        <figure class="quote reveal" style="margin:0">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M28 6C14 6 4 16 4 30s10 24 24 24zM56 6C42 6 32 16 32 30s10 24 24 24z"/></svg>
+          <p>"Every child deserves a teacher who believes in them, and a place where learning feels welcoming."</p>
+        </figure>
+      </div>
+
+      <div class="row2">
+        <div class="ph" role="img" aria-label="Volunteers with children"></div>
+        <div class="reveal">
+          <p class="label">Community at the core</p>
+          <p class="lead">Our team brings together students from many schools, from towns and villages across Sarawak, and from every race and community.</p>
+          <p class="lead">Our paths may differ, but we are united by one goal: a better start in learning for every child.</p>
+        </div>
+      </div>
+
+      <div class="ripple reveal">
+        <p class="label">The ripple effect</p>
+        <p class="lead">Each lesson we teach, each volunteer who joins us and each partner who supports us helps a child <span>build a brighter future</span>.</p>
+        <p class="lead">When children <span>build strong foundations early</span>, they learn with more confidence. When volunteers teach with care, communities begin to <span>trust young people</span>. When more people give their time, Sarawak grows into a place where <span>every child can thrive</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="wrap">
+      <article class="scard">
+        <div class="pic"><div class="ph" style="background-image:url('images/about-why.jpg')"></div><h2>Our Mission</h2></div>
+        <div class="txt"><p>To provide accessible, quality education to children in need, fostering their academic growth and personal development through dedicated teaching and community support.</p></div>
+      </article>
+      <article class="scard">
+        <div class="pic"><div class="ph" style="background-image:url('images/about-what.jpg')"></div><h2>Our Vision</h2></div>
+        <div class="txt"><p>A Sarawak where every child has equal access to quality education, enabling them to reach their full potential and contribute positively to their communities.</p></div>
+      </article>
+      <article class="scard">
+        <div class="pic"><div class="ph" style="background-image:url('images/about-how.jpg')"></div><h2>Our How</h2></div>
+        <div class="txt"><p>Our 10+ youth volunteers teach, plan and fundraise together. Along the way they learn to lead, and we hope they keep serving Sarawak long after they leave us.</p><b>Young people leading young learners</b></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="ig">
+    <h2>Follow our journey on instagram!</h2>
+    <div class="wrap"><div class="ig-grid" data-ig></div></div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/instagram.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

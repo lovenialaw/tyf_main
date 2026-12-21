@@ -3,12 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teach Youth First</title>
-<meta http-equiv="refresh" content="0; url=main/index.html">
-<link rel="canonical" href="main/index.html">
-<script>location.replace("main/index.html");</script>
+<title>Home | Teach Youth First</title>
+<meta name="description" content="Teach Youth First is a youth-led organisation teaching literacy and numeracy to children in rural Sarawak.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;background-image:url("images/home-hero.jpg");background-position:center 25%}
+.hero .wrap{width:100%;padding-top:140px;padding-bottom:60px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero h1{font-weight:500;font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.04;letter-spacing:-.025em;max-width:15ch}
+.hero .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero .note{font-size:.78rem;max-width:300px;text-align:justify;opacity:.85}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+
+/* Events */
+.events{background:var(--m);color:var(--white);padding:36px 0 64px}
+.rule-head{display:flex;align-items:center;gap:36px;margin-bottom:40px}
+.rule-head h2{font-family:var(--serif);font-weight:400;font-size:2rem;white-space:nowrap}
+.rule-head::after{content:"";flex:1;height:2px;background:var(--white)}
+.ecards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.ecard .ph{aspect-ratio:16/10;border-radius:6px}
+.ecard h3{font-size:1.4rem;font-weight:700;line-height:1.25;margin:22px 0 10px}
+.ecard p{font-size:1rem;line-height:1.45;opacity:.92;margin:0 0 16px}
+.ecard .meta{display:flex;justify-content:space-between;font-size:.8rem;text-transform:uppercase}
+.ecard .meta time{text-transform:none}
+@media (max-width:760px){.ecards{grid-template-columns:1fr}}
+
+/* Video */
+.video{background:#1b0a0d;aspect-ratio:16/7;position:relative;display:grid;place-items:center;color:var(--white)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+@media (max-width:760px){.video{aspect-ratio:16/9}}
+
+/* Tagline */
+.tagline{background:var(--grey);padding:100px 0 40px;overflow:hidden}
+.tagline .wrap{position:relative}
+.tagline h2{font-weight:400;font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:1.06;color:var(--m);letter-spacing:-.025em;max-width:14ch}
+.tagline svg{position:absolute;right:-60px;top:0;width:min(55%,640px);height:auto}
+@media (max-width:760px){.tagline svg{position:static;width:100%;margin-top:20px}}
+
+/* Reality / hotspots */
+.reality{background:var(--grey);padding:40px 0 100px}
+.hot-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.hot{border-radius:16px;aspect-ratio:3/2;background-image:url("images/home-classroom.jpg")}
+.dot{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--m);border:4px solid var(--white);cursor:pointer;padding:0;animation:pulse 2.4s infinite}
+.dot[aria-expanded="true"]{background:var(--white);border-color:var(--m)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.tip{position:absolute;width:min(300px,70%);background:var(--white);padding:18px 20px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-size:.95rem;z-index:2}
+.tip[hidden]{display:none}
+.tip b{display:block;color:var(--m);margin-bottom:4px}.tip strong{color:var(--m-lt)}.tip small{display:block;margin-top:8px;font-size:.78rem;color:#6b6b6b}
+.big-stat{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;color:var(--m);text-align:right}
+.big-stat strong{font-weight:700;color:var(--m-lt)}
+.big-stat small{display:block;font-family:var(--sans);font-style:normal;font-size:.8rem;color:#7a5a5f;margin-top:10px}
+.real-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:80px}
+.real-row h2{font-weight:400;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1.1;color:var(--m)}
+.real-row h2 em{font-family:var(--serif);color:var(--m-lt)}
+.real-row p{color:var(--m);font-size:1.15rem;margin-top:20px;max-width:42ch}
+.real-row .ph{aspect-ratio:16/9;border-radius:10px;background-image:url("images/home-child.jpg")}
+@media (max-width:860px){.hot-row,.real-row{grid-template-columns:1fr}.big-stat{text-align:left}}
+
+/* Partner strip */
+.logos{background:var(--m);padding:26px 0}
+.logos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:20px 40px}
+.logos li{color:var(--white);font-weight:800;font-size:1.15rem}
+.logos li.empty{font-weight:400;opacity:.55;font-style:italic}
+
+/* Impact collage */
+.impact{position:relative;color:var(--white);padding:70px 0 100px;background:var(--m);overflow:hidden}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;opacity:.3}
+.collage div{background-color:var(--m-lt);background-size:cover;background-position:center}
+.impact::after{content:"";position:absolute;inset:0;background:rgba(74,11,22,.5)}
+.impact .wrap{position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px;max-width:900px;margin:0 auto}
+.stat:nth-child(odd){text-align:left}.stat:nth-child(even){text-align:right}
+.stat b{display:block;font-family:var(--wide);font-weight:900;font-size:clamp(3rem,8vw,5.4rem);line-height:1;color:var(--rose)}
+.stat span{font-family:var(--wide);font-weight:800;font-size:1.1rem}
+.impact h2{text-align:center;font-family:var(--wide);font-weight:900;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.15;margin:60px auto 0;max-width:24ch}
+.impact h2 u{text-decoration-color:var(--rose);text-decoration-thickness:4px;text-underline-offset:6px}
+.mission{text-align:center;max-width:62ch;margin:28px auto 0;font-size:1.1rem;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:960px;margin:60px auto 0}
+.tile{display:block;text-decoration:none;color:var(--m);background:var(--white);border:6px solid var(--rose);border-radius:22px;padding:10px;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .25s}
+.tile:nth-child(1){transform:rotate(-4deg)}.tile:nth-child(3){transform:rotate(4deg)}
+.tile:hover{transform:rotate(0) translateY(-6px)}
+.tile strong{display:block;text-align:center;font-family:var(--serif);font-style:italic;font-size:2rem;line-height:1.1;padding:4px 0 10px}
+.tile .ph{aspect-ratio:4/3;border-radius:14px}
+@media (max-width:760px){.stats{grid-template-columns:1fr}.stat:nth-child(n){text-align:center}.tiles{grid-template-columns:1fr;max-width:340px}.tile:nth-child(n){transform:none}.collage{grid-template-columns:repeat(2,1fr)}}
+
+/* Feature band (book on CKF) */
+.feature{position:relative;background:var(--white);overflow:hidden}
+.feature::before{content:"";position:absolute;inset:0;background:var(--m);clip-path:polygon(0 0,100% 0,100% 18%,48% 100%,0 100%)}
+.feature .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:center;padding-top:70px;padding-bottom:70px}
+.feature h2{color:var(--white);font-weight:800;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1}
+.feature h2 span{color:var(--rose)}
+.feature p{color:var(--white);font-size:1.05rem;max-width:44ch;margin:24px 0 30px}
+.cover{justify-self:center;width:min(300px,80%);aspect-ratio:3/4;background:var(--white);border:10px solid var(--m-dk);border-radius:6px;box-shadow:12px 16px 0 var(--m-lt);display:flex;flex-direction:column;justify-content:space-between;padding:28px;transform:rotate(3deg)}
+.cover b{font-size:2.6rem;font-weight:900;color:var(--m);line-height:1}
+.cover small{color:var(--m-lt);font-weight:700}
+@media (max-width:760px){.feature::before{clip-path:none}.feature .wrap{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<p><a href="main/index.html">Teach Youth First</a></p>
+<div id="site-header"></div>
+<main>
+  <!-- Wording on this page is a first draft. Swap in your exact wording when ready. -->
+  <section class="hero ph tint">
+    <div class="wrap">
+      <div>
+        <h1>Bringing early education to Sarawak's children through the power of youth.</h1>
+        <div class="btns"><a href="impact.html" class="btn solid">Learn more</a><a data-link="donate" class="btn">Donate</a></div>
+      </div>
+      <p class="note">Every donation goes to transport for our volunteers and learning kits for children in rural Sarawak.</p>
+    </div>
+  </section>
+
+
+  <section class="events grain" id="events">
+    <div class="wrap">
+      <div class="rule-head"><h2>Events</h2></div>
+      <ul class="ecards">
+        <li class="ecard"><div class="ph" style="background-image:url('images/event-2.jpg')"></div>
+          <h3>Our founder speaks on why English matters at the Yayasan LaSallian Kuching annual camp</h3>
+          <p>Debre Kok spoke to more than 100 students from underprivileged backgrounds about how English helps them at school, at work and in talking with people around the world. Students then came up to share their own thoughts on the mic.</p>
+          <p>Hearing from someone who had walked the same path showed students that English is within their reach. Speaking on the mic built their confidence in front of their peers. They left with a clearer sense of how English can open doors in their studies and future work.</p>
+          <div class="meta"><span>Event</span><time>Sep 14th, 2025</time></div></li>
+        <li class="ecard"><div class="ph" style="background-image:url('images/event-1.jpg')"></div>
+          <h3>Happy Teachers' Day: our students make paper flowers and cards for their teachers</h3>
+          <p>Our volunteers ran an arts and crafts session where the children folded paper lilies and wrote thank-you cards to give their teachers.</p>
+          <p>Through handmade cards and flowers, they showed appreciation for the people who guide and support them. It was a simple reminder of how much teachers mean in a child's life.</p>
+          <div class="meta"><span>Event</span><time>May 17th, 2025</time></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="video" aria-label="Video">
+    <!-- Your video. YouTube: <iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=VIDEO_ID&controls=0" allow="autoplay" title="Teach Youth First"></iframe>
+         File: <video src="images/home-video.mp4" autoplay muted loop playsinline></video> -->
+    <div style="text-align:center;opacity:.7"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="#fff" stroke-width="2"/><path d="M29 23l22 13-22 13z" fill="#fff"/></svg><p>Your video goes here</p></div>
+  </section>
+
+  <section class="tagline">
+    <div class="wrap">
+      <h2>youth-led learning for every rural child.</h2>
+      <svg viewBox="0 0 640 210" aria-hidden="true"><path d="M0 180 H480 C530 180 572 160 572 116 C572 62 510 44 480 96 C450 44 388 62 388 116 C388 160 430 180 480 180 H640" fill="none" stroke="#6E1423" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <section class="reality">
+    <div class="wrap">
+      <div class="hot-row">
+        <div class="hot ph" id="hot">
+          <button class="dot" style="top:18%;left:20%" aria-expanded="false" aria-controls="t1" aria-label="Fact about literacy"></button>
+          <div class="tip" id="t1" style="top:calc(18% + 38px);left:12%" hidden><b>Literacy</b>Around 500 Sarawak pupils still need remedial classes (<i>kelas pemulihan</i>) at Primary 6, when they should be reading and writing confidently.<small>Source: Sarawak MEITD Strategic Plan 2025–2030, p. 55.</small></div>
+          <button class="dot" style="top:30%;left:62%" aria-expanded="false" aria-controls="t2" aria-label="Fact about numeracy"></button>
+          <div class="tip" id="t2" style="top:calc(30% + 38px);left:36%" hidden><b>Numeracy</b>In Sarawak's 2026 UP-DLPS Primary 6 exam, <strong>74.76%</strong> passed Mathematics, compared with <strong>93.19%</strong> in Science.<small>Source: Minister Roland Sagah Wee Inn, reported by Bernama, 12 Nov 2026.</small></div>
+          <button class="dot" style="top:58%;left:86%" aria-expanded="false" aria-controls="t3" aria-label="Fact about distance"></button>
+          <div class="tip" id="t3" style="top:calc(58% + 38px);right:4%" hidden><b>Distance</b>Much of Sarawak's interior has no connecting roads, so people rely mainly on rivers to travel, which makes it hard for schools to attract teachers.<small>Source: Free Malaysia Today, 23 Apr 2021.</small></div>
+          <button class="dot" style="top:74%;left:34%" aria-expanded="false" aria-controls="t4" aria-label="Fact about volunteering"></button>
+          <div class="tip" id="t4" style="bottom:4%;left:6%" hidden><b>Volunteering</b>In late 2020, Sarawak was short of nearly <strong>2,200</strong> teachers across its primary and secondary schools, so young volunteers who step in to teach make a real difference.<small>Source: Sarawak Education Minister Michael Manyin Jawong, reported by Free Malaysia Today, 23 Apr 2021.</small></div>
+        </div>
+        <p class="big-stat">In 2025, <strong>48,636</strong> Year One pupils across Malaysia did not master basic reading, writing and counting.<small>Source: Deputy Education Minister Wong Kah Woh, Dewan Rakyat, 28 October 2026.</small></p>
+      </div>
+      <div class="real-row">
+        <div>
+          <h2>The <em>reality</em> of early learning in rural Sarawak.</h2>
+          <p>For many children in rural Sarawak, learning to read and count is harder than it should be. Here is what stands in their way.</p>
+        </div>
+        <div class="ph" role="img" aria-label="Photo of a child learning"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Our partners">
+    <div class="wrap"><ul><li>The Salvation Army</li><li>Rumah Kanak-Kanak</li><li>Pertubuhan Kebajikan Baiturrahmah</li><li>Yayasan LaSallian Kuching</li><li class="empty">Partner logo</li></ul></div>
+  </section>
+
+  <section class="impact">
+    <div class="collage" aria-hidden="true">
+      <div style="background-image:url('images/collage-1.jpg')"></div><div style="background-image:url('images/collage-2.jpg')"></div><div style="background-image:url('images/collage-3.jpg')"></div><div style="background-image:url('images/collage-4.jpg')"></div>
+      <div style="background-image:url('images/collage-5.jpg')"></div><div style="background-image:url('images/collage-6.jpg')"></div><div style="background-image:url('images/collage-7.jpg')"></div><div style="background-image:url('images/collage-8.jpg')"></div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b data-count="200" data-suffix="+">200+</b><span>children taught</span></div>
+        <div class="stat"><b data-count="10" data-suffix="+">10+</b><span>schools and centres</span></div>
+        <div class="stat"><b data-count="7">7</b><span>rural districts</span></div>
+        <div class="stat"><b>RM1,000+</b><span>raised in our first 3 months</span></div>
+      </div>
+      <h2>Sarawak's <u>youth-led</u> early education movement.</h2>
+      <p class="mission">We give rural Sarawak's youngest children a strong start through English and Maths lessons, soft skills workshops and self-designed learning modules.</p>
+      <div class="tiles">
+        <a class="tile" data-link="donate"><strong>donate</strong><div class="ph" style="background-image:url('images/tile-donate.jpg')"></div></a>
+        <a class="tile" href="volunteer.html"><strong>volunteer</strong><div class="ph" style="background-image:url('images/tile-volunteer.jpg')"></div></a>
+        <a class="tile" href="partner.html"><strong>partner</strong><div class="ph" style="background-image:url('images/tile-partner.jpg')"></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div>
+        <h2>Lessons built <span>by youth, for youth</span></h2>
+        <p>Our literacy and numeracy modules are written and tested by our own volunteers, then reviewed every two weeks. Partner orphanages, schools and centres now use them in their own classes.</p>
+        <a data-link="programForm" class="btn solid big">Request our modules</a>
+      </div>
+      <!-- Swap for a photo of your module or kit: <img src="images/modules.png" alt="Teach Youth First teaching module"> -->
+      <div class="cover" aria-hidden="true"><small>Teach Youth First</small><b>Literacy<br>module</b><small>Level 1</small></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/main.js"></script>
+<script>
+{
+  const dots = document.querySelectorAll(".dot");
+  const closeAll = () => dots.forEach(x => { x.setAttribute("aria-expanded","false"); document.getElementById(x.getAttribute("aria-controls")).hidden = true; });
+  dots.forEach(d => d.addEventListener("click", e => {
+    e.stopPropagation();
+    const was = d.getAttribute("aria-expanded") === "true"; closeAll();
+    if (!was) { d.setAttribute("aria-expanded","true"); document.getElementById(d.getAttribute("aria-controls")).hidden = false; }
+  }));
+  document.addEventListener("click", closeAll);
+}
+</script>
 </body>
 </html>

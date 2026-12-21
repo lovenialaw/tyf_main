@@ -6,11 +6,11 @@
 const SITE = {
   email: "hello@teachyouthfirst.org",            // TODO: your real email
   phone: "+60 XX-XXX XXXX",                      // TODO: your phone number
-  instagram: "https://www.instagram.com/",       // TODO: your Instagram link
+  instagram: "https://www.instagram.com/teachyouthfirst/",
   tiktok: "https://www.tiktok.com/",             // TODO: or delete the TikTok line in the footer
   facebook: "https://www.facebook.com/",         // TODO
   linkedin: "https://www.linkedin.com/",         // TODO
-  donate: "../donate/index.html",               // the Donate page
+  donate: "donate.html",                         // the Donate page
   donateOnlineLabel: "Donate online",            // TODO: first button on the Donate page (e.g. "GoFundMe", "DuitNow QR")
   donateOnline: "#",                             // TODO: link for the first button
   donateBankLabel: "Bank transfer",              // TODO: second button on the Donate page
@@ -22,35 +22,32 @@ const SITE = {
 
 {
   const chev = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
-  /* Logo mark: an open book. Replace with <img src="../images/logo-white.png" alt="" height="44"> if you have a logo file. */
+  /* Logo mark: an open book. Replace with <img src="images/logo-white.png" alt="" height="44"> if you have a logo file. */
   const logo = '<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 10c7-2.5 12.5-1.5 18 3 5.5-4.5 11-5.5 18-3v25c-7-2.5-12.5-1.5-18 3-5.5-4.5-11-5.5-18-3z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 13v25" stroke="#F4B9C3" stroke-width="2.6"/></svg>';
-  const page = name => `../${name}/index.html`;
-  const parts = location.pathname.split("/").filter(Boolean);
-  const last = parts[parts.length - 1] || "";
-  const here = last === "index.html" ? (parts[parts.length - 2] || "main") : last;
-  const cur = name => name === here ? ' aria-current="page"' : "";
+  const here = location.pathname.split("/").pop() || "index.html";
+  const cur = f => f === here ? ' aria-current="page"' : "";
 
   const header = `
   <header class="site" id="header">
     <div class="bar">
-      <a href="${page("main")}" class="logo" aria-label="Teach Youth First home">${logo}Teach Youth First</a>
+      <a href="index.html" class="logo" aria-label="Teach Youth First home">${logo}Teach Youth First</a>
       <nav class="main" aria-label="Main">
         <ul>
           <li><button class="top" aria-haspopup="true">About ${chev}</button>
-            <div class="drop"><a href="${page("about")}"${cur("about")}>About us</a><a href="${page("story")}"${cur("story")}>Our story</a><a href="${page("team")}"${cur("team")}>Our team</a></div></li>
-          <li><a class="top" href="${page("programs")}"${cur("programs")}>Programs</a></li>
-          <li><a class="top" href="${page("impact")}"${cur("impact")}>Impact</a></li>
+            <div class="drop"><a href="about.html"${cur("about.html")}>About us</a><a href="story.html"${cur("story.html")}>Our Story</a><a href="team.html"${cur("team.html")}>Our Team</a></div></li>
+          <li><a class="top" href="programs.html"${cur("programs.html")}>Programs</a></li>
+          <li><a class="top" href="impact.html"${cur("impact.html")}>Impact</a></li>
           <li><button class="top" aria-haspopup="true">Get involved ${chev}</button>
-            <div class="drop"><a href="${page("volunteer")}"${cur("volunteer")}>Volunteer</a><a href="${page("partner")}"${cur("partner")}>Partner</a></div></li>
+            <div class="drop"><a href="volunteer.html"${cur("volunteer.html")}>Volunteer</a><a href="partner.html"${cur("partner.html")}>Partner</a></div></li>
         </ul>
         <a href="${SITE.donate}" class="btn donate">Donate</a>
       </nav>
       <button class="menu-btn" aria-expanded="false" aria-controls="mobile">Menu</button>
     </div>
     <nav class="mobile" id="mobile" aria-label="Mobile">
-      <p>About</p><a href="${page("about")}">About us</a><a href="${page("story")}">Our story</a><a href="${page("team")}">Our team</a>
-      <p>Our work</p><a href="${page("programs")}">Programs</a><a href="${page("impact")}">Impact</a>
-      <p>Get involved</p><a href="${page("volunteer")}">Volunteer</a><a href="${page("partner")}">Partner</a><a href="${SITE.donate}">Donate</a>
+      <p>About</p><a href="about.html">About us</a><a href="story.html">Our Story</a><a href="team.html">Our Team</a>
+      <p>Our work</p><a href="programs.html">Programs</a><a href="impact.html">Impact</a>
+      <p>Get involved</p><a href="volunteer.html">Volunteer</a><a href="partner.html">Partner</a><a href="${SITE.donate}">Donate</a>
     </nav>
   </header>`;
 
@@ -65,11 +62,11 @@ const SITE = {
   <footer class="site grain">
     <div class="wrap foot">
       <div>
-        <!-- Award / recognition logos. Replace each .badge with <img src="../images/award-1.png" alt="Award name" height="96"> -->
+        <!-- Award / recognition logos. Replace each .badge with <img src="images/award-1.png" alt="Award name" height="96"> -->
         <div class="badges"><div class="badge">Award logo</div><div class="badge wide">Recognition logo</div></div>
         <div class="copy"><p>© ${new Date().getFullYear()} Teach Youth First. All rights reserved.</p><p>Teach Youth First is a youth-led education initiative based in Kuching, Sarawak.</p></div>
       </div>
-      <div><h4>Organisation</h4><ul><li><a href="${page("main")}">Home</a></li><li><a href="${page("programs")}">Programs</a></li><li><a href="${page("impact")}">Impact</a></li><li><a href="${page("about")}">About us</a></li></ul></div>
+      <div><h4>Organisation</h4><ul><li><a href="index.html">Home</a></li><li><a href="programs.html">Programs</a></li><li><a href="impact.html">Impact</a></li><li><a href="about.html">About us</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>${SITE.phone}</li></ul>
         <div class="social">
           <a href="${SITE.instagram}" aria-label="Instagram">${ic.ig}</a>
@@ -77,7 +74,7 @@ const SITE = {
           <a href="${SITE.facebook}" aria-label="Facebook">${ic.fb}</a>
           <a href="${SITE.linkedin}" aria-label="LinkedIn">${ic.li}</a>
         </div></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; conditions</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">FAQ</a></li><li><a href="${page("partner")}">Partner</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms &amp; conditions</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">FAQ</a></li><li><a href="partner.html">Partner</a></li></ul></div>
     </div>
   </footer>`;
 
