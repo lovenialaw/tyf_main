@@ -7,14 +7,10 @@
    Add or remove lines as you like. 10 posts fills two rows.
    ========================================================= */
 window.IG_POSTS = [
-  { img: "images/ig-1.jpg",  url: "https://www.instagram.com/p/POST_ID_1/",  caption: "Paste the caption of post 1 here." },
-  { img: "images/ig-2.jpg",  url: "https://www.instagram.com/p/POST_ID_2/",  caption: "Paste the caption of post 2 here." },
-  { img: "images/ig-3.jpg",  url: "https://www.instagram.com/p/POST_ID_3/",  caption: "Paste the caption of post 3 here." },
-  { img: "images/ig-4.jpg",  url: "https://www.instagram.com/p/POST_ID_4/",  caption: "Paste the caption of post 4 here." },
-  { img: "images/ig-5.jpg",  url: "https://www.instagram.com/p/POST_ID_5/",  caption: "Paste the caption of post 5 here." },
-  { img: "images/ig-6.jpg",  url: "https://www.instagram.com/p/POST_ID_6/",  caption: "Paste the caption of post 6 here." },
-  { img: "images/ig-7.jpg",  url: "https://www.instagram.com/p/POST_ID_7/",  caption: "Paste the caption of post 7 here." },
-  { img: "images/ig-8.jpg",  url: "https://www.instagram.com/p/POST_ID_8/",  caption: "Paste the caption of post 8 here." },
-  { img: "images/ig-9.jpg",  url: "https://www.instagram.com/p/POST_ID_9/",  caption: "Paste the caption of post 9 here." },
-  { img: "images/ig-10.jpg", url: "https://www.instagram.com/p/POST_ID_10/", caption: "Paste the caption of post 10 here." }
+  { img: "images/ig-1.jpg",  url: "https://www.instagram.com/p/DN7MmeaD71e/",  caption: "Skills Development Workshop 2: Communication & Public Speaking at La Salle Centre Muara Ahi Mongkos, 19 July 2025." },
+  { img: "images/ig-2.jpg",  url: "https://www.instagram.com/p/DMADJn5PnOR/",  caption: "Skills Development Workshop 1: Leadership & Teamwork at SK St. Andrew, 5 July 2025." },
+  { img: "images/ig-3.jpg",  url: "https://www.instagram.com/p/DKeCQIyvhEW/",  caption: "Teacher's Day special visit to PKB, 17 May 2025: students made cards and paper flowers to thank their teachers." },
+  { img: "images/ig-4.jpg",  url: "https://www.instagram.com/p/DJS0hmRvQLQ/",  caption: "Our first Mathematics lesson with Pertubuhan Kebajikan Baiturrahmah, Kuching, May 2025." },
+  { img: "images/ig-5.jpg",  url: "https://www.instagram.com/p/DH0pFGkP6pA/",  caption: "Lessons at Kuching Children's Care Centre, The Salvation Army, 1st and 15th of March 2025." },
+  { img: "images/ig-6.jpg",  url: "https://www.instagram.com/p/DHbM8WwPROd/",  caption: "What is Teach Youth First? A group of passionate young people bringing fun learning experiences to kids who need it most." }
 ];
